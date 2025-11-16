@@ -1,0 +1,30 @@
+network:
+  interface: "eth0"
+  ports: [80, 443, 8080, 3000]
+  protocol: "all"
+  packets: false
+  connections: true
+  buffer_size: 1000
+
+syscalls:
+  trace: ["open", "read", "write", "connect"]
+  files: true
+  network: false
+  filter: ""
+  buffer_size: 1000
+
+performance:
+  functions: ["do_fork", "schedule"]
+  memory: true
+  report: true
+  output_file: "performance_report.json"
+  interval: 5
+  buffer_size: 1000
+
+output:
+  format: "terminal"
+  verbose: false
+
+logging:
+  level: "info"
+  file: ""
